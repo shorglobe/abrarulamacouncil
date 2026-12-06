@@ -1,0 +1,478 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AUC Ulama Portal</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    min-height: 100vh;
+    background: linear-gradient(135deg, #062f29, #0d5949);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    color: #fff;
+}
+
+.container {
+    width: 100%;
+    max-width: 430px;
+    text-align: center;
+}
+
+.logo {
+    width: 90px;
+    height: 90px;
+    margin: 0 auto 18px;
+    background: #fff;
+    border-radius: 15px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 10px;
+}
+
+.logo img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+}
+h1 {
+    font-size: 27px;
+    margin-bottom: 8px;
+}
+
+.subtitle {
+    color: #d1e2dc;
+    font-size: 14px;
+    margin-bottom: 25px;
+}
+
+.login-card {
+    background: #fff;
+    color: #222;
+    padding: 30px;
+    border-radius: 16px;
+    box-shadow: 0 15px 45px #001b1640;
+    text-align: left;
+}
+
+.login-card h2 {
+    text-align: center;
+    color: #073f35;
+    margin-bottom: 8px;
+}
+
+.login-card .description {
+    text-align: center;
+    color: #777;
+    font-size: 13px;
+    margin-bottom: 25px;
+}
+
+label {
+    display: block;
+    font-size: 13px;
+    font-weight: bold;
+    margin-bottom: 8px;
+}
+
+.input-group {
+    margin-bottom: 18px;
+}
+
+input {
+    width: 100%;
+    padding: 13px;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    outline: none;
+    font-size: 14px;
+}
+
+input:focus {
+    border-color: #0d705b;
+    box-shadow: 0 0 0 3px #0d705b18;
+}
+
+.password-wrap {
+    position: relative;
+}
+
+.password-wrap input {
+    padding-right: 65px;
+}
+
+.show-password {
+    position: absolute;
+    right: 12px;
+    top: 50%;
+    transform: translateY(-50%);
+    border: none;
+    background: none;
+    color: #0d705b;
+    cursor: pointer;
+    font-size: 12px;
+    font-weight: bold;
+}
+
+.forgot {
+    display: block;
+    text-align: right;
+    color: #0d705b;
+    font-size: 13px;
+    text-decoration: none;
+    margin: -5px 0 20px;
+    cursor: pointer;
+}
+
+.login-btn {
+    width: 100%;
+    padding: 14px;
+    border: none;
+    border-radius: 8px;
+    background: #0b5949;
+    color: #fff;
+    font-size: 15px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.login-btn:hover {
+    background: #073f35;
+}
+
+.notice {
+    background: #fff8e8;
+    border: 1px solid #f1dfb5;
+    color: #73571d;
+    padding: 12px;
+    border-radius: 8px;
+    font-size: 12px;
+    line-height: 1.6;
+    margin-top: 18px;
+    text-align: center;
+}
+
+.progress {
+    margin-top: 25px;
+    padding: 20px;
+    border: 1px solid #ffffff30;
+    border-radius: 12px;
+    background: #ffffff0d;
+}
+
+.progress h3 {
+    font-size: 14px;
+    margin-bottom: 8px;
+    color: #f0d49a;
+}
+
+.progress p {
+    font-size: 12px;
+    color: #d1e2dc;
+    margin-bottom: 15px;
+}
+
+.countdown {
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+}
+
+.time-box {
+    min-width: 65px;
+    padding: 10px 5px;
+    background: #ffffff18;
+    border-radius: 8px;
+}
+
+.time-box strong {
+    display: block;
+    font-size: 21px;
+}
+
+.time-box span {
+    font-size: 10px;
+    color: #d1e2dc;
+}
+
+footer {
+    color: #c4d8d0;
+    font-size: 11px;
+    margin-top: 22px;
+}
+
+/* POPUP */
+.modal {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: #0009;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    z-index: 10;
+}
+
+.modal-content {
+    background: white;
+    color: #222;
+    padding: 28px;
+    width: 100%;
+    max-width: 370px;
+    border-radius: 14px;
+    position: relative;
+}
+
+.modal-content h2 {
+    color: #073f35;
+    font-size: 21px;
+    margin-bottom: 10px;
+}
+
+.modal-content p {
+    color: #777;
+    font-size: 13px;
+    line-height: 1.6;
+    margin-bottom: 18px;
+}
+
+.modal-content button {
+    width: 100%;
+    padding: 12px;
+    border: none;
+    border-radius: 7px;
+    background: #0b5949;
+    color: white;
+    cursor: pointer;
+    margin-top: 12px;
+}
+
+.close {
+    position: absolute;
+    right: 17px;
+    top: 12px;
+    font-size: 25px;
+    color: #777;
+    cursor: pointer;
+}
+
+.modal-message {
+    margin-top: 14px;
+    font-size: 13px;
+    line-height: 1.5;
+    color: #0b5949;
+}
+
+@media(max-width: 400px) {
+    .login-card {
+        padding: 22px;
+    }
+
+    .time-box {
+        min-width: 55px;
+    }
+
+    .time-box strong {
+        font-size: 18px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <div class="logo">
+    <img src="images/logo.png" alt="AUC Logo">
+</div>
+
+    <h1>Ulama Portal</h1>
+    <p class="subtitle">Welcome to the AUC Members Portal</p>
+
+    <div class="login-card">
+        <h2>Member Login</h2>
+        <p class="description">Enter your AUC credentials to continue</p>
+
+        <form id="loginForm">
+            <div class="input-group">
+                <label for="aucId">AUC ID</label>
+                <input type="text" id="aucId"
+                    placeholder="Enter your AUC ID" required>
+            </div>
+
+            <div class="input-group">
+                <label for="password">Password</label>
+                <div class="password-wrap">
+                    <input type="password" id="password"
+                        placeholder="Enter your password" required>
+                    <button type="button" class="show-password"
+                        id="togglePassword">Show</button>
+                </div>
+            </div>
+
+            <a class="forgot" id="forgotBtn">Forgot Password?</a>
+
+            <button type="submit" class="login-btn">
+                Sign In
+            </button>
+        </form>
+
+        <div class="notice">
+            <strong>Portal Notice:</strong><br>
+            The Ulama Portal is currently under development.
+            Login services will be available after the official launch.
+        </div>
+    </div>
+
+    <div class="progress">
+        <h3>PORTAL LAUNCH COUNTDOWN</h3>
+        <p>We are working to bring you a better experience.</p>
+
+        <div class="countdown">
+            <div class="time-box">
+                <strong id="days">00</strong>
+                <span>DAYS</span>
+            </div>
+            <div class="time-box">
+                <strong id="hours">00</strong>
+                <span>HOURS</span>
+            </div>
+            <div class="time-box">
+                <strong id="minutes">00</strong>
+                <span>MINUTES</span>
+            </div>
+            <div class="time-box">
+                <strong id="seconds">00</strong>
+                <span>SECONDS</span>
+            </div>
+        </div>
+    </div>
+
+    <footer>
+        © 2026 AUC. All Rights Reserved.
+    </footer>
+
+</div>
+
+<!-- FORGOT PASSWORD POPUP -->
+<div class="modal" id="forgotModal">
+    <div class="modal-content">
+        <span class="close" id="closeModal">&times;</span>
+
+        <h2>Forgot Password?</h2>
+        <p>
+            Please enter your AUC ID. Our team will help you
+            recover your account.
+        </p>
+
+        <form id="forgotForm">
+            <label for="recoveryId">Your AUC ID</label>
+            <input type="text" id="recoveryId"
+                placeholder="Enter your AUC ID" required>
+
+            <button type="submit">Inform AUC Team</button>
+        </form>
+
+        <div class="modal-message" id="modalMessage"></div>
+    </div>
+</div>
+
+<script>
+// Show / Hide Password
+const password = document.getElementById("password");
+const togglePassword = document.getElementById("togglePassword");
+
+togglePassword.addEventListener("click", function() {
+    if (password.type === "password") {
+        password.type = "text";
+        this.textContent = "Hide";
+    } else {
+        password.type = "password";
+        this.textContent = "Show";
+    }
+});
+
+// Forgot Password Popup
+const modal = document.getElementById("forgotModal");
+
+document.getElementById("forgotBtn").onclick = function() {
+    modal.style.display = "flex";
+};
+
+document.getElementById("closeModal").onclick = function() {
+    modal.style.display = "none";
+};
+
+window.addEventListener("click", function(event) {
+    if (event.target === modal) {
+        modal.style.display = "none";
+    }
+});
+
+// Forgot Password Form
+document.getElementById("forgotForm").addEventListener("submit", function(e) {
+    e.preventDefault();
+
+    const id = document.getElementById("recoveryId").value.trim();
+
+    if (!id) return;
+
+    document.getElementById("modalMessage").textContent =
+        "Your AUC ID has been entered. Please contact the AUC Team to complete your password recovery.";
+
+    this.querySelector("button").textContent = "Request Prepared";
+});
+
+// Login Form
+document.getElementById("loginForm").addEventListener("submit", function(e) {
+    e.preventDefault();
+
+    alert("The AUC Ulama Portal is currently under development. Login is not available yet.");
+});
+
+// Countdown
+// Change this date to your planned launch date.
+const launchDate = new Date("2027-01-01T10:00:00+05:30").getTime();
+
+function updateCountdown() {
+    const now = new Date().getTime();
+    const distance = launchDate - now;
+
+    if (distance <= 0) {
+        document.querySelector(".countdown").innerHTML =
+            "<strong>Portal launch date reached!</strong>";
+        return;
+    }
+
+    document.getElementById("days").textContent =
+        Math.floor(distance / (1000 * 60 * 60 * 24));
+
+    document.getElementById("hours").textContent =
+        Math.floor((distance / (1000 * 60 * 60)) % 24);
+
+    document.getElementById("minutes").textContent =
+        Math.floor((distance / (1000 * 60)) % 60);
+
+    document.getElementById("seconds").textContent =
+        Math.floor((distance / 1000) % 60);
+}
+
+updateCountdown();
+setInterval(updateCountdown, 1000);
+</script>
+
+</body>
+</html>
