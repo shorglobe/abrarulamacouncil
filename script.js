@@ -60,8 +60,8 @@ const members = {
     member14: member("Unais Al Abrari",         "Committee Member",  "images/unais.jpeg", "Trivandrum",     "unais@example.com",   "+91 98765 00014"),
     member15: member("Ashiq Al Abrari",         "Committee Member",  "images/ashiq.jpeg", "Kollam", "ashiq@example.com", "+91 98765 00015"),
     member16: member("Badusha Al Abrari",       "Committee Member",  "images/badusha.jpeg", "Idukki",         "badusha@example.com", "+91 98765 00016"),
-    member17: member("Anvar Al Abrari",         "Committee Member",  "images/anvar.jpeg", "Pathanamthitta", "anvar@example.com",   "+91 98765 00017"),
-    member18: member("Ajsal Al Abrari",         "Committee Member",  "images/msp.png", "Kannur",         "ajsal@example.com",   "+91 98765 00018")
+    member17: member("Anvar Al Abrari",         "Committee Member",  "images/Anvar.jpeg", "Pathanamthitta", "anvar@example.com",   "+91 98765 00017"),
+    member18: member("Ajsal Al Abrari",         "Committee Member",  "images/ajsal.jpeg", "Kannur",         "ajsal@example.com",   "+91 98765 00018")
 };
 
 
